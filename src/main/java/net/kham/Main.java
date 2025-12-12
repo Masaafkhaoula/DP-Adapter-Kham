@@ -1,0 +1,35 @@
+package net.kham.adapter;
+
+import net.kham.adapter.HdmiVgaAdapter;
+import net.kham.adapter.HdmiVgaAdapterH;
+import computer.*;
+
+/**
+ * @author kham
+ **///TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+public class Main {
+    public static void main(String[] args) {
+        CentralUnit centralUnit = new CentralUnit();
+        centralUnit.setVga(new Monitor());
+        centralUnit.print("Hello World");
+        centralUnit.setVga(new Projector());
+        centralUnit.print("Hello World");
+        HdmiVgaAdapter hdmiVgaAdapter = new HdmiVgaAdapter();
+        hdmiVgaAdapter.setHdmi(new TV());
+        centralUnit.setVga(hdmiVgaAdapter);
+        centralUnit.print("Hello World");
+        centralUnit.setVga(new SuperVP());
+        centralUnit.print("Hello World");
+        hdmiVgaAdapter.setHdmi(new SuperVP());
+        centralUnit.setVga(hdmiVgaAdapter);
+        centralUnit.print("Hello World");
+
+        HdmiVgaAdapterH hdmiVgaAdapterH = new HdmiVgaAdapterH();
+        centralUnit.setVga(hdmiVgaAdapterH);
+        centralUnit.print("Test");
+
+    }
+}
+
+
